@@ -11,8 +11,12 @@ export const Button = ({
 	onClick?: () => void;
 	type?: React.ButtonHTMLAttributes<HTMLButtonElement>['type'];
 }) => {
+
+	const submitStyle = `${styles.button} ${styles.button_submit}`
+	const resetStyles = `${styles.button} ${styles.button_reset}`
+
 	return (
-		<button className={styles.button} type={type} onClick={onClick}>
+		<button className={type === 'submit' ? submitStyle: resetStyles} type={type} onClick={onClick}>
 			<Text weight={800} uppercase>
 				{title}
 			</Text>
